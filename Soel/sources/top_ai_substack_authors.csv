@@ -1,12 +1,27 @@
-Rank,Author Name,Newsletter Name,Substack URL,Focus / Angle,Free?
-1,Mikhail Shcheglov,Corporate Waters,https://corpwaters.substack.com,Claude Code + Cursor workflow for building startups with AI — practical setup to deployment,Yes
-2,Aakash Gupta,Product Growth,https://www.news.aakashg.com,Claude Code for PMs — vibe PMing / AI prototyping — PM-lens on vibe coding,Yes
-3,Nate,Nate's Newsletter,https://natesnewsletter.substack.com,Claude Code complete guides for non-developers — vibe-coding tricks + 10x productivity workflows,Yes
-4,Oren,AI Maker,https://aimaker.substack.com,Claude Code as writing & research agent OS — custom commands + content workflows,Yes
-5,Ruben Hassid,How to AI,https://ruben.substack.com,Claude for knowledge workers — 290k+ readers — practical no-code AI usage twice a week,Yes
-6,Daniel Williams,Claude Code for Non-Coders,https://claudecodefornoncoders.substack.com,Claude Code purely for non-coders — task automation — zero programming required,Yes
-7,Christopher Penn,Almost Timely News,https://almosttimely.substack.com,Vibe / agentic coding pragmatics — full stack from user stories to deployment,Yes
-8,Abel A. Seyoum,Vibing with AI,https://vibingwithai.substack.com,Full vibe coding landscape — Claude Code CLI + non-technical builder focus,Yes
-9,John Ellison,John Ellison's Substack,https://iamjohnellison.substack.com,Builders turning vibe coding into serious revenue — solo founder stories,Yes
-10,Department of Product,Department of Product,https://departmentofproduct.substack.com,PM-focused — Claude Skills for vibe coders — product strategy + AI design,Yes
-BONUS,Multiple authors,Aible W My Mind,https://aiblewmymind.substack.com,Claude Skills deep dives — 23+ creators sharing reusable AI expertise for newsletters & client work,Yes
+Rank,Author Name,Newsletter Name,URL,Feed URL,Focus / Angle,Free?,Type
+1,Mikhail Shcheglov,Corporate Waters,https://corpwaters.substack.com,https://corpwaters.substack.com/feed,Claude Code + Cursor workflow for building startups with AI — practical setup to deployment,Yes,substack
+2,Aakash Gupta,Product Growth,https://www.news.aakashg.com,https://www.news.aakashg.com/feed,Claude Code for PMs — vibe PMing / AI prototyping — PM-lens on vibe coding,Yes,substack
+3,Nate,Nate's Newsletter,https://natesnewsletter.substack.com,https://natesnewsletter.substack.com/feed,Claude Code complete guides for non-developers — vibe-coding tricks + 10x productivity workflows,Yes,substack
+4,Oren,AI Maker,https://aimaker.substack.com,https://aimaker.substack.com/feed,Claude Code as writing & research agent OS — custom commands + content workflows,Yes,substack
+5,Ruben Hassid,How to AI,https://ruben.substack.com,https://ruben.substack.com/feed,Claude for knowledge workers — 290k+ readers — practical no-code AI usage twice a week,Yes,substack
+6,Daniel Williams,Claude Code for Non-Coders,https://claudecodefornoncoders.substack.com,https://claudecodefornoncoders.substack.com/feed,Claude Code purely for non-coders — task automation — zero programming required,Yes,substack
+7,Christopher Penn,Almost Timely News,https://almosttimely.substack.com,https://almosttimely.substack.com/feed,Vibe / agentic coding pragmatics — full stack from user stories to deployment,Yes,substack
+8,Abel A. Seyoum,Vibing with AI,https://vibingwithai.substack.com,https://vibingwithai.substack.com/feed,Full vibe coding landscape — Claude Code CLI + non-technical builder focus,Yes,substack
+9,John Ellison,John Ellison's Substack,https://iamjohnellison.substack.com,https://iamjohnellison.substack.com/feed,Builders turning vibe coding into serious revenue — solo founder stories,Yes,substack
+10,Department of Product,Department of Product,https://departmentofproduct.substack.com,https://departmentofproduct.substack.com/feed,PM-focused — Claude Skills for vibe coders — product strategy + AI design,Yes,substack
+11,Multiple authors,Aible W My Mind,https://aiblewmymind.substack.com,https://aiblewmymind.substack.com/feed,Claude Skills deep dives — 23+ creators sharing reusable AI expertise for newsletters & client work,Yes,substack
+12,Product Hunt,Product Hunt,https://www.producthunt.com,https://www.producthunt.com/feed,Daily app launches — what's shipping in AI tools and indie products,Yes,rss
+13,Y Combinator,Hacker News,https://news.ycombinator.com,https://news.ycombinator.com/rss,Tech frontpage — builders sharing projects and Show HN posts,Yes,rss
+14,Y Combinator,HN Best,https://news.ycombinator.com/best,https://hnrss.org/best,Top-voted HN stories only — filtered signal less noise,Yes,rss
+15,swyx & Alessio,Latent Space,https://www.latent.space,https://www.latent.space/feed,AI engineering deep dives — daily AINews roundup,Yes,rss
+16,Ben Tossell,Ben's Bites,https://www.bensbites.com,https://www.bensbites.com/feed,AI tools and builder projects — Ben's Builds series,Yes,rss
+17,Arvid Kahl,The Bootstrapped Founder,https://thebootstrappedfounder.com,https://thebootstrappedfounder.com/feed/,Bootstrapping SaaS with AI — real revenue and product talk,Yes,rss
+18,Simon Willison,Simon Willison's Weblog,https://simonwillison.net,https://simonwillison.net/atom/everything/,Vibe coding and Claude Code and agentic engineering — gold,Yes,rss
+19,Ethan Mollick,One Useful Thing,https://www.oneusefulthing.org,https://www.oneusefulthing.org/feed,Practical AI adoption — agent workflows and real usage,Yes,rss
+20,Dev.to Community,Dev.to #ai,https://dev.to/t/ai,https://dev.to/feed/tag/ai,Community posts from builders sharing AI projects,Yes,rss
+21,Lobsters,Lobsters #ai,https://lobste.rs/t/ai,https://lobste.rs/t/ai.rss,Curated tech links — higher quality than HN,Yes,rss
+22,Medium,Medium #indie-hacking,https://medium.com/tag/indie-hacking,https://medium.com/feed/tag/indie-hacking,Real indie builder stories — revenue and struggles,Yes,rss
+23,Medium,Medium #build-in-public,https://medium.com/tag/build-in-public,https://medium.com/feed/tag/build-in-public,Build logs and project diaries and tool stacks,Yes,rss
+24,Medium,Medium #ai-tools,https://medium.com/tag/ai-tools,https://medium.com/feed/tag/ai-tools,AI tool reviews from practitioners,Yes,rss
+25,Greg Isenberg,Greg Isenberg,https://www.youtube.com/@gregisenberg,https://www.youtube.com/feeds/videos.xml?channel_id=UCPjNBjflYl0-HQtUvOx0Ibw,Startup ideas and AI demos — Claude Code content,Yes,youtube
+26,Jeff Delaney,Fireship,https://www.youtube.com/@Fireship,https://www.youtube.com/feeds/videos.xml?channel_id=UCsBjURrPoezykLs9EqgamOA,Fast witty dev content — AI tool coverage,Yes,youtube

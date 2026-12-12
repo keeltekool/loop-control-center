@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="LCC-Architecture">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1340" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===== TITLE ===== -->
+        <mxCell id="title" value="Loop Control Center — System Architecture" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontSize=22;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="40" y="6" width="700" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Passive web control-plane (Vercel + Neon) + Claude Code execution-plane (skills + CronCreate) that schedules &amp; runs loops which drive other projects" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="40" y="36" width="1400" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ZONE BACKGROUNDS ===== -->
+        <mxCell id="zOperator" value="OPERATOR" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef2f7;strokeColor=#9aa7b8;verticalAlign=top;fontStyle=1;fontSize=14;align=left;spacingLeft=12;spacingTop=8;fontColor=#5a6b7d;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="300" height="840" as="geometry" />
+        </mxCell>
+        <mxCell id="zControl" value="CONTROL PLANE  —  Vercel · Next.js 15 + Tailwind 4 (passive config store)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eaf1fb;strokeColor=#6c8ebf;verticalAlign=top;fontStyle=1;fontSize=14;align=left;spacingLeft=12;spacingTop=8;fontColor=#3a5a8c;" vertex="1" parent="1">
+          <mxGeometry x="380" y="80" width="520" height="600" as="geometry" />
+        </mxCell>
+        <mxCell id="zNeon" value="DATA  —  Neon PostgreSQL (shared cluster · Drizzle ORM)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eaf6ea;strokeColor=#82b366;verticalAlign=top;fontStyle=1;fontSize=14;align=left;spacingLeft=12;spacingTop=8;fontColor=#4a7a3a;" vertex="1" parent="1">
+          <mxGeometry x="380" y="710" width="520" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="zExec" value="EXECUTION PLANE  —  Claude Code (local session · the engine)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff7e6;strokeColor=#d79b00;verticalAlign=top;fontStyle=1;fontSize=14;align=left;spacingLeft=12;spacingTop=8;fontColor=#9a6b00;" vertex="1" parent="1">
+          <mxGeometry x="940" y="80" width="540" height="600" as="geometry" />
+        </mxCell>
+        <mxCell id="zTargets" value="TARGET PROJECTS  —  driven by loops" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f7f3ee;strokeColor=#b0a48f;verticalAlign=top;fontStyle=1;fontSize=14;align=left;spacingLeft=12;spacingTop=8;fontColor=#7d6a4a;" vertex="1" parent="1">
+          <mxGeometry x="940" y="710" width="620" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="zExt" value="EXTERNAL APIs / SOURCES" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f3f0f7;strokeColor=#9673a6;verticalAlign=top;fontStyle=1;fontSize=14;align=left;spacingLeft=12;spacingTop=8;fontColor=#6b4a7d;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="710" width="360" height="560" as="geometry" />
+        </mxCell>
+
+        <!-- ===== OPERATOR ===== -->
+        <mxCell id="user" value="You (operator)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="90" y="130" width="200" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="github" value="GitHub&#xa;(keeltekool)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="90" y="560" width="200" height="56" as="geometry" />
+        </mxCell>
+
+        <!-- ===== CONTROL PLANE ===== -->
+        <mxCell id="pgLogin" value="Login page" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="410" y="130" width="180" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="pgDash" value="Dashboard&#xa;(cards · toggles · activity feed)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="125" width="240" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="mw" value="Middleware — auth gate (Bearer token OR session cookie)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="410" y="215" width="460" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="API Routes&#xa;&#xa;POST /api/auth/login&#xa;GET  /api/dashboard&#xa;GET·POST /api/projects  ·  /sync-github&#xa;GET·POST /api/loops&#xa;GET·PATCH·DELETE /api/loops/[id]&#xa;GET·POST /api/loops/[id]/runs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="410" y="290" width="460" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="drizzle" value="Drizzle ORM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="520" y="520" width="240" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- ===== NEON ===== -->
+        <mxCell id="tProjects" value="projects" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="430" y="770" width="130" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="tLoops" value="loops&#xa;(prompt · interval · enabled)" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="600" y="770" width="140" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="tRuns" value="loop_runs&#xa;(status · summary)" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="770" y="770" width="130" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ===== EXECUTION PLANE ===== -->
+        <mxCell id="skCreate" value="create-loop skill&#xa;(study project → write prompt)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="980" y="125" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="skSync" value="sync-loops skill&#xa;(restore enabled loops)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="125" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cron" value="CronCreate&#xa;([LCC]-prefixed scheduled tasks)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="245" width="260" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="run" value="Loop Run — fresh Claude context&#xa;1) pre-flight: is loop enabled?&#xa;2) execute the task&#xa;3) report result" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=left;verticalAlign=middle;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="370" width="360" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- ===== TARGET PROJECTS ===== -->
+        <mxCell id="gCrate" value="CrateDig  —  auto-roll playlists (every 12h)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2f7;strokeColor=#9aa7b8;verticalAlign=top;fontStyle=1;fontSize=11;align=left;spacingLeft=10;spacingTop=6;fontColor=#5a6b7d;" vertex="1" parent="1">
+          <mxGeometry x="970" y="755" width="560" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="crateWeb" value="CrateDig Web (Vercel)&#xa;/api/library · /api/rolls" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="990" y="800" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="crateApi" value="CrateDig API (Render)&#xa;/roll · /create-playlist" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="800" width="240" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gSoel" value="SÕEL  —  Substack digest (every 24h)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2f7;strokeColor=#9aa7b8;verticalAlign=top;fontStyle=1;fontSize=11;align=left;spacingLeft=10;spacingTop=6;fontColor=#5a6b7d;" vertex="1" parent="1">
+          <mxGeometry x="970" y="925" width="560" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="soelTask" value="SÕEL digest task&#xa;read 11 Substack RSS → score relevance (1-10) → write summaries" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="990" y="965" width="520" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gAllek" value="Allekirjoitus  —  competitive scan (manual /allekirjoitus-scan)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2f7;strokeColor=#9aa7b8;verticalAlign=top;fontStyle=1;fontSize=11;align=left;spacingLeft=10;spacingTop=6;fontColor=#5a6b7d;" vertex="1" parent="1">
+          <mxGeometry x="970" y="1055" width="560" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="allekTask" value="Competitive scan task&#xa;scrape ~15 competitor pages → diff sha256 snapshots&#xa;→ surgical brief edits → report run" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="990" y="1110" width="520" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ===== EXTERNAL APIs ===== -->
+        <mxCell id="xYt" value="YouTube Music / Data API + OAuth" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1630" y="800" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="xSheets" value="Google Sheets API" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1630" y="920" width="300" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="xRss" value="Substack RSS (11 feeds)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1630" y="1000" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="xCf" value="Cloudflare Browser Rendering" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1630" y="1085" width="300" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="xAllekDb" value="Allekirjoitus Neon&#xa;(separate instance)" style="shape=cylinder3;whiteSpace=wrap;html=1;dashed=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="1165" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ============ EDGES ============ -->
+
+        <!-- Operator -->
+        <mxCell id="e_user_dash" value="manage / toggle loops" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="user" target="pgDash">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="360" y="154" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_user_create" value="“create a loop for X”" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="user" target="skCreate">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="190" y="64" /><mxPoint x="1090" y="64" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_user_sync" value="/sync-loops" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="user" target="skSync">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="230" y="74" /><mxPoint x="1355" y="74" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_gh_api" value="import repos (sync-github)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.85;entryDx=0;entryDy=0;fontSize=10;dashed=1;" edge="1" parent="1" source="github" target="api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="360" y="588" /><mxPoint x="360" y="460" /></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Control plane internal -->
+        <mxCell id="e_dash_mw" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="pgDash" target="mw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_login_mw" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="pgLogin" target="mw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mw_api" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="mw" target="api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_api_drz" value="all queries" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="api" target="drizzle">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_drz_proj" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="drizzle" target="tProjects">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="495" y="740" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e_drz_loops" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="drizzle" target="tLoops">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="640" y="740" /><mxPoint x="670" y="740" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e_drz_runs" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="drizzle" target="tRuns">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="710" y="745" /><mxPoint x="835" y="745" /></Array></mxGeometry>
+        </mxCell>
+
+        <!-- Execution → Control (cross-plane API calls) -->
+        <mxCell id="e_create_api" value="POST /api/loops (store config)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="skCreate" target="api">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="915" y="155" /><mxPoint x="915" y="330" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e_sync_api" value="GET /api/loops?enabled=true" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.4;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="skSync" target="api">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="925" y="155" /><mxPoint x="925" y="370" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e_run_preflight" value="GET /api/loops/[id] (pre-flight)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.6;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="run" target="api">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="905" y="400" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e_run_report" value="POST /api/loops/[id]/runs (report)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.85;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="run" target="api">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="895" y="440" /><mxPoint x="895" y="460" /></Array></mxGeometry>
+        </mxCell>
+
+        <!-- Execution internal -->
+        <mxCell id="e_create_cron" value="start in session" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="skCreate" target="cron">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sync_cron" value="create [LCC] tasks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="skSync" target="cron">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cron_run" value="fires fresh context (cron)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="cron" target="run">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Loop Run → targets -->
+        <mxCell id="e_run_crate" value="run CrateDig loop" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="run" target="crateWeb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_run_soel" value="run SÕEL loop" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="run" target="soelTask">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1240" y="945" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e_run_allek" value="run scan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.85;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="run" target="allekTask">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1348" y="1080" /></Array></mxGeometry>
+        </mxCell>
+
+        <!-- Targets internal + external -->
+        <mxCell id="e_crate_int" value="roll / create-playlist" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="crateWeb" target="crateApi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_crate_yt" value="search + create playlist" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="crateApi" target="xYt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_soel_rss" value="read feeds" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="soelTask" target="xRss">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_soel_sheets" value="write articles" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="soelTask" target="xSheets">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1570" y="946" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e_allek_cf" value="render markdown" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="allekTask" target="xCf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_allek_db" value="snapshots / diffs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="allekTask" target="xAllekDb">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1640" y="1185" /></Array></mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
