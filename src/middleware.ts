@@ -8,10 +8,14 @@ export function middleware(request: NextRequest) {
     const authHeader = request.headers.get("authorization");
     const bearer = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : null;
     // Vercel cron sends CRON_SECRET; it only opens the cron routes.
+    // READ_API_KEY (Radar Check / Intake) only opens GET on the loop list and a loop's runs.
+    const readOnly =
+      request.method === "GET" && /^\/api\/loops(\/[^/]+\/runs)?\/?$/.test(pathname);
     const hasBearer =
       !!bearer &&
       (bearer === process.env.API_KEY ||
-        (pathname.startsWith("/api/cron/") && bearer === process.env.CRON_SECRET));
+        (pathname.startsWith("/api/cron/") && bearer === process.env.CRON_SECRET) ||
+        (readOnly && !!process.env.READ_API_KEY && bearer === process.env.READ_API_KEY));
     const hasSession =
       request.cookies.get("lcc_session")?.value === "authenticated";
 
