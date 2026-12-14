@@ -49,6 +49,7 @@ Dashboard (Vercel)                    Claude Code (local)
 | `API_KEY` | Bearer token for Claude Code API calls |
 | `RESEND_API_KEY` | Resend key `loop-control-center` (sending access) for the reminder email |
 | `CRON_SECRET` | Vercel cron bearer; opens `/api/cron/*` only |
+| `READ_API_KEY` | Read-only bearer for Radar Check (Intake, `LCC_READ_KEY` there): opens `GET /api/loops` and `GET /api/loops/{id}/runs` only, every write and every other route still needs `API_KEY`. The check sits in `src/middleware.ts` (the live gate; `src/lib/auth.ts` `isApiAuthenticated` has no callers). Added 14.12.2026 |
 | `REMINDER_EMAIL` | Where the reminder goes (owner) |
 
 ### Local (`.env.local`)
